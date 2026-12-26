@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --ink: #20223b;
+  --muted: #85879c;
+  --purple: #6558e8;
+  --purple-dark: #5144d2;
+  --line: #ececf4;
+  --bg: #f7f7fc;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(222,219,255,.65), transparent 32rem),
+    var(--bg);
+  font-family: 'DM Sans', sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+.page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 800 20px 'Manrope', sans-serif; letter-spacing: -.7px; }
+.logo-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; color: white; background: var(--purple); font-size: 17px; }
+.nav-link { color: #686b80; font-size: 13px; font-weight: 600; }
+.nav-link:hover, .footer a:hover { color: var(--purple); }
+.hero { max-width: 610px; margin: 48px auto 42px; text-align: center; }
+.eyebrow { display: inline-block; padding: 8px 12px; border: 1px solid #e6e3ff; border-radius: 30px; color: var(--purple); background: #f1f0ff; font-size: 10px; font-weight: 700; letter-spacing: 1.6px; }
+h1 { margin: 17px 0 12px; font: 800 clamp(37px, 6vw, 55px)/1.12 'Manrope', sans-serif; letter-spacing: -2.5px; }
+h1 span { color: var(--purple); }
+.intro { max-width: 440px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.billing-switch { display: inline-flex; gap: 4px; margin-top: 25px; padding: 5px; border: 1px solid #e9e8f2; border-radius: 12px; background: white; box-shadow: 0 5px 18px rgba(39,39,82,.05); }
+.billing-option { display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border: 0; border-radius: 8px; color: #77798d; background: transparent; font-size: 12px; font-weight: 600; cursor: pointer; transition: .2s ease; }
+.billing-option.active { color: white; background: var(--ink); box-shadow: 0 3px 9px rgba(32,34,59,.15); }
+.save-tag { padding: 4px 6px; border-radius: 5px; color: #197b5b; background: #e1f7ee; font-size: 9px; font-weight: 700; }
+.billing-note { min-height: 16px; margin: 10px 0 0; color: #a0a1b1; font-size: 10px; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
+.price-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  padding: 27px 24px 25px; border: 1px solid #e9e9f1; border-radius: 20px;
+  background: rgba(255,255,255,.94); box-shadow: 0 12px 35px rgba(42,42,83,.055);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.price-card:hover { z-index: 1; transform: translateY(-8px); border-color: #d6d2ff; box-shadow: 0 22px 45px rgba(57,49,150,.13); }
+.popular-card { border: 1.5px solid #bcb5ff; box-shadow: 0 16px 40px rgba(90,77,207,.10); }
+.popular-label { position: absolute; top: -12px; right: 20px; padding: 6px 10px; border-radius: 7px; color: white; background: var(--purple); font-size: 9px; font-weight: 700; letter-spacing: .7px; }
+.plan-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 17px; border-radius: 13px; font-size: 20px; }
+.starter-icon { color: #4c9b81; background: #e9f8f2; }
+.pro-icon { color: var(--purple); background: #efedff; }
+.team-icon { color: #d28b42; background: #fff4e7; }
+.plan-name { margin: 0 0 5px; font: 700 18px 'Manrope', sans-serif; }
+.plan-description { min-height: 38px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.price-line { display: flex; align-items: baseline; gap: 2px; margin-top: 20px; white-space: nowrap; }
+.currency { align-self: flex-start; margin-top: 8px; font-size: 16px; font-weight: 700; }
+.price { font: 800 40px 'Manrope', sans-serif; letter-spacing: -2px; }
+.period { margin-left: 3px; color: var(--muted); font-size: 11px; }
+.billing-detail { min-height: 17px; margin: 1px 0 18px; color: #a0a1b1; font-size: 10px; }
+.plan-button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid #e5e5ef; border-radius: 10px; font-size: 12px; font-weight: 700; transition: .2s ease; }
+.secondary-button { color: var(--ink); background: white; }
+.secondary-button:hover { border-color: var(--purple); color: var(--purple); background: #faf9ff; }
+.primary-button { border-color: var(--purple); color: white; background: var(--purple); box-shadow: 0 7px 15px rgba(101,88,232,.2); }
+.primary-button:hover { border-color: var(--purple-dark); background: var(--purple-dark); }
+.feature-heading { margin: 25px 0 14px; color: #a0a1b1; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.features { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.features li { display: flex; gap: 9px; color: #55586e; font-size: 11px; line-height: 1.4; }
+.features li span { color: #25a47a; font-weight: 700; }
+.features .muted-feature { color: #b0b1bd; }
+.features .muted-feature span { color: #b0b1bd; }
+.footer { display: flex; justify-content: space-between; gap: 15px; margin: 30px 0 35px; color: #a0a1b1; font-size: 10px; }
+.footer p { margin: 0; }
+.footer a { color: #6d60dc; font-weight: 700; }
+
+@media (max-width: 850px) {
+  .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 650px; margin: 0 auto; }
+  .popular-card { order: -1; }
+}
+@media (max-width: 560px) {
+  .page { width: min(100% - 28px, 420px); }
+  .topbar { height: 68px; }
+  .hero { margin: 35px auto 32px; }
+  h1 { letter-spacing: -1.7px; }
+  .intro { font-size: 13px; }
+  .pricing-grid { grid-template-columns: 1fr; gap: 17px; max-width: 390px; }
+  .popular-card { order: 0; }
+  .price-card { padding: 24px 22px; }
+  .footer { flex-direction: column; text-align: center; margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
